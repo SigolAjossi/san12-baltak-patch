@@ -1,6 +1,6 @@
 # 삼국지12PK 와룡특기 발탁무장 패치
 
-삼국지12 PK 와룡특기모드에서 발탁무장마다 받는 패시브 전법, 호칭, 특기(성장·괄목·각성·만능)를 랜덤으로 뽑아 주는 패치입니다.
+삼국지12 PK 와룡특기모드에서 발탁무장마다 받는 패시브 전법, 호칭, 특기(성장·괄목·각성·만능·겸비)를 랜덤으로 뽑아 주는 패치입니다.
 
 - **받기**: [Releases](https://github.com/SigolAjossi/san12-baltak-patch/releases)에서 가장 새 판의 압축 파일과 설명서를 받으세요.
 - **바뀐 것**: [패치로그.txt](https://github.com/SigolAjossi/san12-baltak-patch/blob/main/%ED%8C%A8%EC%B9%98%EB%A1%9C%EA%B7%B8.txt)
