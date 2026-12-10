@@ -1,0 +1,45 @@
+# VERSION 파일이 바뀌어 main 에 올라오면, 그 버전 이름으로 태그와 릴리스를 만든다.
+#   - 붙이는 파일: dist/san12pk-baltak-patch-<버전>.zip (꼭 있어야 함), dist/manual.txt (있으면)
+#   - 릴리스 설명: dist/release-notes.md
+#   - 릴리스를 만든 뒤 dist 폴더는 저장소에서 지운다(저장소에는 패치로그만 둔다).
+#   깃헙이 릴리스 파일 이름에서 한글을 빼기 때문에 파일 이름은 영문이고, 한글 이름은 표시용으로 붙인다.
+name: auto-release
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 릴리스 만들기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          V="$(tr -d ' \r\n' < VERSION)"
+          if ! printf '%s' "$V" | grep -Eq '^v[0-9]+(\.[0-9]+){1,2}$'; then
+            echo "VERSION 내용이 버전 모양이 아닙니다: $V"; exit 1
+          fi
+          if gh release view "$V" >/dev/null 2>&1; then
+            echo "$V 릴리스가 이미 있어 아무것도 하지 않습니다."; exit 0
+          fi
+          ZIP="dist/san12pk-baltak-patch-$V.zip"
+          test -f "$ZIP" || { echo "$ZIP 이 없습니다."; exit 1; }
+          test -f dist/release-notes.md || { echo "dist/release-notes.md 가 없습니다."; exit 1; }
+          FILES=("$ZIP#삼국지12PK 와룡특기 발탁무장 패치 $V.zip")
+          if [ -f dist/manual.txt ]; then FILES+=("dist/manual.txt#설명서.txt"); fi
+          gh release create "$V" --target "$GITHUB_SHA" --latest \
+            --title "삼국지12PK 와룡특기 발탁무장 패치 $V" \
+            --notes-file dist/release-notes.md "${FILES[@]}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q dist
+          git commit -q -m "릴리스 $V 를 만든 뒤 dist 폴더 정리"
+          git push -q
