@@ -33,10 +33,10 @@ jobs:
           ZIP="dist/san12pk-baltak-patch-$V.zip"
           test -f "$ZIP" || { echo "$ZIP 이 없습니다."; exit 1; }
           test -f dist/release-notes.md || { echo "dist/release-notes.md 가 없습니다."; exit 1; }
-          FILES=("$ZIP#삼국지12PK 와룡특기 발탁무장 패치 $V.zip")
+          FILES=("$ZIP#삼국지12PK 와룡 발탁패치 $V.zip")
           if [ -f dist/manual.txt ]; then FILES+=("dist/manual.txt#설명서.txt"); fi
           gh release create "$V" --target "$GITHUB_SHA" --latest \
-            --title "삼국지12PK 와룡특기 발탁무장 패치 $V" \
+            --title "삼국지12PK 와룡 발탁패치 $V" \
             --notes-file dist/release-notes.md "${FILES[@]}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
