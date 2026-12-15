@@ -1,6 +1,6 @@
 # VERSION 파일이 바뀌어 main 에 올라오면, 그 버전 이름으로 태그와 릴리스를 만든다.
 #   - 붙이는 파일: dist/san12pk-baltak-patch-<버전>.zip (꼭 있어야 함), dist/manual.txt (있으면), dist/san12pk-baltak-bundle-<버전>.zip (합본, 있으면)
-#   - 릴리스 설명: dist/release-notes.md
+#   - 릴리스 설명: dist/release-notes.md · 제목: dist/title.txt (있으면, 없으면 «삼국지12PK 와룡 발탁패치 <버전>»)
 #   - 릴리스를 만든 뒤 dist 폴더는 저장소에서 지운다(저장소에는 패치로그만 둔다).
 #   깃헙이 릴리스 파일 이름에서 한글을 빼기 때문에 파일 이름은 영문이고, 한글 이름은 표시용으로 붙인다.
 name: auto-release
@@ -36,8 +36,10 @@ jobs:
           FILES=("$ZIP#삼국지12PK 와룡 발탁패치 $V.zip")
           if [ -f dist/manual.txt ]; then FILES+=("dist/manual.txt#설명서.txt"); fi
           if [ -f "dist/san12pk-baltak-bundle-$V.zip" ]; then FILES+=("dist/san12pk-baltak-bundle-$V.zip#와룡 발탁패치 합본 $V (SRX 소바상 포함).zip"); fi
+          TITLE="삼국지12PK 와룡 발탁패치 $V"
+          if [ -f dist/title.txt ]; then TITLE="$(head -n1 dist/title.txt | tr -d '\r')"; fi
           gh release create "$V" --target "$GITHUB_SHA" --latest \
-            --title "삼국지12PK 와룡 발탁패치 $V" \
+            --title "$TITLE" \
             --notes-file dist/release-notes.md "${FILES[@]}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
